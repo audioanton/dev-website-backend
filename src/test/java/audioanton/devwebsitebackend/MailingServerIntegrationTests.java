@@ -20,7 +20,8 @@ public class MailingServerIntegrationTests {
     void shouldSendMailSuccesfullyToBrevo() {
         try {
             var reply = mailService.send(
-                    ContactForm.builder().build(),
+                    ContactForm.builder()
+                            .email("address@example.com").build(),
                     MailAction.INTEGRATION_TEST
             );
             assertTrue(reply);
