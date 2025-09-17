@@ -13,7 +13,7 @@ class MailServiceTest {
     @Autowired
     private MailService mailService;
 
-//    https://developers.brevo.com/docs/using-sandbox-mode-to-send-an-email
+
     @Test
     void shouldSendWithValidAddress() {
         ContactForm validForm = ContactForm.builder()
