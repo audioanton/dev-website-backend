@@ -21,11 +21,7 @@ import java.util.regex.Pattern;
 @Service
 public class MailService {
     @Value("${brevo.api-key}")
-    private String brevoApiKey;
-    private final String senderEmail = "antonlarsson.musik@gmail.com";
-    private final String senderName = "anton";
-    private final String emailSubject = "New Contact Form Submission";
-    private final String apiUrl = "https://api.brevo.com/v3/smtp/email";
+    String brevoApiKey;
 
     @Autowired
     private RestTemplate restTemplate;
@@ -38,11 +34,17 @@ public class MailService {
             case SEND -> sendMail(contactForm, false);
             case UNIT_TEST -> true;
             case INTEGRATION_TEST -> sendMail(contactForm, true);
-            default -> false;
         };
     }
 
     private boolean sendMail(ContactForm contactForm, boolean sandboxed) {
+
+        String senderEmail = "antonlarsson.musik@gmail.com";
+        String senderName = "anton";
+        String emailSubject = "New Contact Form Submission";
+        String apiUrl = "https://api.brevo.com/v3/smtp/email";
+
+
         HttpHeaders headers = new HttpHeaders();
         headers.add("Accept", "application/json");
         headers.add("api-key", brevoApiKey);

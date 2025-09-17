@@ -11,6 +11,4 @@ import lombok.Data;
 public class ContactForm {
     @NotNull
     String name, email, message;
-
-
 }
