@@ -21,7 +21,10 @@ public class MailingServerIntegrationTests {
         try {
             var reply = mailService.send(
                     ContactForm.builder()
-                            .email("address@example.com").build(),
+                            .email("address@example.com")
+                            .name("name")
+                            .message("message")
+                            .build(),
                     MailAction.INTEGRATION_TEST
             );
             assertTrue(reply);
