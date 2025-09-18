@@ -4,11 +4,13 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.util.List;
+import java.util.Map;
 
 @Data
 @Builder
 public class BrevoRequest {
-    private BrevoSender sender;
-    private List<BrevoSender> to;
+    private Map<String, String> sender;
+    private List<Map<String, String>> to;
     private String subject, htmlContent;
+    private Map<String, String> headers;
 }

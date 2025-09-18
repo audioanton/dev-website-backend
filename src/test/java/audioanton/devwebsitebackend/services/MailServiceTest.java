@@ -11,8 +11,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 class MailServiceTest {
+
     @Autowired
-    private MailService mailService;
+    private BrevoMailService mailService;
 
     @Test
     void shouldSendWithValidAddress() {
