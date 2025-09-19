@@ -13,4 +13,8 @@ public class BrevoRequestBody {
     private List<Map<String, String>> to;
     private String subject, htmlContent;
     private Map<String, String> headers;
+
+    public void setSandboxed() {
+        this.headers = Map.of("X-Sib-Sandbox", "drop");
+    }
 }

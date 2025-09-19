@@ -31,6 +31,10 @@ public class BrevoMailService {
             throw new InvalidAddressException("Invalid Email address");
 
         BrevoRequestBody requestBody = getPopulatedRequestBody(getDefaultRequestData());
+
+        if (contactForm.isSandboxed())
+            requestBody.setSandboxed();
+
         requestBody.setHtmlContent(getHtmlContent(contactForm));
         return requestBody;
     }

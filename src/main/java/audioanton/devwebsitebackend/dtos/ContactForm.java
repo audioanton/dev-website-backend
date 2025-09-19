@@ -17,7 +17,6 @@ public class ContactForm {
             EMPTY_MESSAGE_MESSAGE = "Message can't be empty",
             INVALID_MESSAGE_LENGTH_MESSAGE = "Invalid message length";
 
-
     @NotEmpty(message = ContactForm.EMPTY_NAME_MESSAGE) @Length(max = 25, message = ContactForm.INVALID_NAME_LENGTH_MESSAGE)
     private String name;
 
@@ -26,4 +25,6 @@ public class ContactForm {
 
     @NotEmpty(message = ContactForm.EMPTY_MESSAGE_MESSAGE) @Length(max = 200, message = ContactForm.INVALID_MESSAGE_LENGTH_MESSAGE)
     private String message;
+
+    private boolean sandboxed;
 }
