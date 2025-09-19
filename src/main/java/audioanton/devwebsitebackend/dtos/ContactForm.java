@@ -18,12 +18,12 @@ public class ContactForm {
             INVALID_MESSAGE_LENGTH_MESSAGE = "Invalid message length";
 
 
-    @NotEmpty(message = ContactForm.EMPTY_NAME_MESSAGE) @Length(min = 1, max = 25, message = ContactForm.INVALID_NAME_LENGTH_MESSAGE)
+    @NotEmpty(message = ContactForm.EMPTY_NAME_MESSAGE) @Length(max = 25, message = ContactForm.INVALID_NAME_LENGTH_MESSAGE)
     private String name;
 
-    @NotEmpty(message = ContactForm.EMPTY_EMAIL_MESSAGE) @Length(min = 3, max = 200, message = ContactForm.INVALID_EMAIL_LENGTH_MESSAGE) @Email(message = ContactForm.INVALID_EMAIL_MESSAGE, regexp = "^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
+    @NotEmpty(message = ContactForm.EMPTY_EMAIL_MESSAGE) @Length(max = 200, message = ContactForm.INVALID_EMAIL_LENGTH_MESSAGE) @Email(message = ContactForm.INVALID_EMAIL_MESSAGE, regexp = "^[\\w-.]+@([\\w-]+\\.)+[\\w-]{2,4}$")
     private String email;
 
-    @NotEmpty(message = ContactForm.EMPTY_MESSAGE_MESSAGE) @Length(min = 1, max = 200, message = ContactForm.INVALID_MESSAGE_LENGTH_MESSAGE)
+    @NotEmpty(message = ContactForm.EMPTY_MESSAGE_MESSAGE) @Length(max = 200, message = ContactForm.INVALID_MESSAGE_LENGTH_MESSAGE)
     private String message;
 }

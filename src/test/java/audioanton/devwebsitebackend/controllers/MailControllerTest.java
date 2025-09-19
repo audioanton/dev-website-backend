@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.boot.test.web.server.LocalServerPort;
-import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -20,11 +19,17 @@ class MailControllerTest {
     private TestRestTemplate restTemplate;
 
     @Test
-    void malformedContactFormShouldThrowExceptions() {
-        ContactForm invalidEmail = ContactForm.builder().name("test").message("message").build();
+    void malformedContactFormShouldReturnErrorMessages() {
+        ContactForm invalidEmail = ContactForm.builder().name("test").message("message").email("").build();
+        ContactForm invalidName = ContactForm.builder().name("").message("message").email("test@example.com").build();
+        var invalidMailResponse = this.restTemplate.postForObject("http://localhost:" + port + "/mail", invalidEmail, String.class);
+        assertTrue(invalidMailResponse.contains("error"));
+        assertTrue(invalidMailResponse.contains(ContactForm.EMPTY_EMAIL_MESSAGE));
+        assertTrue(invalidMailResponse.contains(ContactForm.INVALID_EMAIL_MESSAGE));
 
-        assertThrows(MethodArgumentNotValidException.class, () -> this.restTemplate.postForObject("http://localhost" + port + "/mail", invalidEmail, String.class));
-
+        var invalidNameResponse = this.restTemplate.postForObject("http://localhost:" + port + "/mail", invalidName, String.class);
+        assertTrue(invalidNameResponse.contains("error"));
+        assertTrue(invalidNameResponse.contains(ContactForm.EMPTY_NAME_MESSAGE));
     }
 
 }

@@ -5,6 +5,7 @@ import audioanton.devwebsitebackend.dtos.BrevoRequestData;
 import audioanton.devwebsitebackend.dtos.BrevoResponse;
 import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.exceptions.InvalidAddressException;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -77,5 +78,9 @@ public class BrevoMailService {
                 .sender(Map.of("name", requestData.getName(), "email", requestData.getMail()))
                 .subject(requestData.getSubject())
                 .build();
+    }
+
+    public void processAndSend(@Valid ContactForm contactForm) throws InvalidAddressException {
+        sendBrevoRequest(getBrevoRequestBody(contactForm));
     }
 }
