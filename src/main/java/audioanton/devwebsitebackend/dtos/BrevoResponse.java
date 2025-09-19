@@ -7,6 +7,6 @@ import lombok.Data;
 @Data
 @Builder
 @JsonIgnoreProperties(ignoreUnknown = true)
-public class BrevoSuccessResponse {
+public class BrevoResponse {
     private String messageId;
 }

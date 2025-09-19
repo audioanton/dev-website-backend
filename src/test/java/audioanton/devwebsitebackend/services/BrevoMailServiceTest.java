@@ -1,8 +1,8 @@
 package audioanton.devwebsitebackend.services;
 
+import audioanton.devwebsitebackend.dtos.BrevoRequestBody;
 import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.exceptions.InvalidAddressException;
-import audioanton.devwebsitebackend.utils.MailAction;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -10,13 +10,13 @@ import org.springframework.boot.test.context.SpringBootTest;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-class MailServiceTest {
+class BrevoMailServiceTest {
 
     @Autowired
     private BrevoMailService mailService;
 
     @Test
-    void shouldSendWithValidAddress() {
+    void shouldGetExpectedRequestWithValidAddress() {
         ContactForm validForm = ContactForm.builder()
                 .name("name")
                 .email("address@example.com")
@@ -24,14 +24,17 @@ class MailServiceTest {
                 .build();
 
         try {
-            assertTrue(mailService.send(validForm, MailAction.UNIT_TEST));
+            BrevoRequestBody requestBody = mailService.getBrevoRequestBody(validForm);
+            assertTrue(requestBody.getHtmlContent().contains("name"));
+            assertTrue(requestBody.getHtmlContent().contains("address@example.com"));
+            assertTrue(requestBody.getHtmlContent().contains("message"));
         } catch (InvalidAddressException e) {
             fail("unexpected exception");
         }
     }
 
     @Test
-    void shouldNotSendWithInvalidAddress() {
+    void shouldThrowExceptionWithInvalidAddress() {
         ContactForm invalidForm = ContactForm.builder()
                 .name("name")
                 .email("address-example.com")
@@ -39,7 +42,7 @@ class MailServiceTest {
                 .build();
 
         assertThrows(InvalidAddressException.class, () -> {
-            mailService.send(invalidForm, MailAction.UNIT_TEST);
+            mailService.getBrevoRequestBody(invalidForm);
         });
     }
 }

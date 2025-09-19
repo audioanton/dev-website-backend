@@ -1,10 +1,10 @@
 package audioanton.devwebsitebackend.services;
 
-import audioanton.devwebsitebackend.dtos.BrevoRequest;
-import audioanton.devwebsitebackend.dtos.BrevoSuccessResponse;
+import audioanton.devwebsitebackend.dtos.BrevoRequestBody;
+import audioanton.devwebsitebackend.dtos.BrevoRequestData;
+import audioanton.devwebsitebackend.dtos.BrevoResponse;
 import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.exceptions.InvalidAddressException;
-import audioanton.devwebsitebackend.utils.MailAction;
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -25,34 +25,25 @@ public class BrevoMailService {
     @Autowired
     private RestTemplate restTemplate;
 
-    public boolean send(ContactForm contactForm, MailAction mailAction) throws InvalidAddressException {
+    public BrevoRequestBody getBrevoRequestBody(ContactForm contactForm) throws InvalidAddressException {
         if (!isValidAddress(contactForm.getEmail()))
             throw new InvalidAddressException("Invalid Email address");
 
-        return switch (mailAction) {
-            case SEND -> sendMail(contactForm, false);
-            case UNIT_TEST -> true;
-            case INTEGRATION_TEST -> sendMail(contactForm, true);
-        };
+        BrevoRequestBody requestBody = getPopulatedRequestBody(getDefaultRequestData());
+        requestBody.setHtmlContent(getHtmlContent(contactForm));
+        return requestBody;
     }
 
-    private boolean sendMail(ContactForm contactForm, boolean sandboxed) {
+    public ResponseEntity<BrevoResponse> sendBrevoRequest(BrevoRequestBody request) {
         HttpHeaders headers = getHttpHeaders();
-        BrevoRequest request = getRequestBody();
-
-        request.setHtmlContent(getHtmlContentFromContactForm(contactForm));
-        if (sandboxed)
-            request.setHeaders(Map.of("X-Sib-Sandbox", "drop"));
-
-        HttpEntity<BrevoRequest> entity = new HttpEntity<>(request, headers);
+        HttpEntity<BrevoRequestBody> entity = new HttpEntity<>(request, headers);
 
         String apiUrl = "https://api.brevo.com/v3/smtp/email";
-        ResponseEntity<BrevoSuccessResponse> response = restTemplate.postForEntity(apiUrl, entity, BrevoSuccessResponse.class);
 
-        return response.getStatusCode().is2xxSuccessful();
+        return restTemplate.postForEntity(apiUrl, entity, BrevoResponse.class);
     }
 
-    private String getHtmlContentFromContactForm(ContactForm contactForm) {
+    private String getHtmlContent(ContactForm contactForm) {
         return String.format("""
                 <html>
                     <ul>
@@ -76,15 +67,15 @@ public class BrevoMailService {
         return  headers;
     }
 
-    private BrevoRequest getRequestBody() {
-        String senderEmail = "antonlarsson.musik@gmail.com";
-        String senderName = "anton";
-        String emailSubject = "New Contact Form Submission";
+    private BrevoRequestData getDefaultRequestData() {
+        return new BrevoRequestData("website-form", "antonlarsson.musik@gmail.com", "New Contact For Submission");
+    }
 
-        return BrevoRequest.builder()
-                .to(List.of(Map.of("name", senderName, "email", senderEmail)))
-                .sender(Map.of("name", senderName, "email", senderEmail))
-                .subject(emailSubject)
+    private BrevoRequestBody getPopulatedRequestBody(BrevoRequestData requestData) {
+        return BrevoRequestBody.builder()
+                .to(List.of(Map.of("name", requestData.getName(), "email", requestData.getMail())))
+                .sender(Map.of("name", requestData.getName(), "email", requestData.getMail()))
+                .subject(requestData.getSubject())
                 .build();
     }
 }

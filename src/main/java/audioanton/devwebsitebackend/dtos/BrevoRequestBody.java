@@ -8,7 +8,7 @@ import java.util.Map;
 
 @Data
 @Builder
-public class BrevoRequest {
+public class BrevoRequestBody {
     private Map<String, String> sender;
     private List<Map<String, String>> to;
     private String subject, htmlContent;
