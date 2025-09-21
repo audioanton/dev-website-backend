@@ -10,7 +10,7 @@
     </parent>
     <groupId>audioanton</groupId>
     <artifactId>dev-website-backend</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>0.1</version>
     <name>dev-website-backend</name>
     <description>dev-website-backend</description>
     <url/>
@@ -85,6 +85,7 @@
                             <artifactId>lombok</artifactId>
                         </exclude>
                     </excludes>
+                    <finalName>backend</finalName>
                 </configuration>
             </plugin>
         </plugins>

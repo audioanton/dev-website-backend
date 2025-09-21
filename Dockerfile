@@ -1,61 +1,24 @@
-# syntax=docker/dockerfile:1
-
-FROM eclipse-temurin:17-jdk-jammy as base
-# 17 is this projects java version. should <temurin:17> be SDK version (which is 24) or java version??
-# can i use alpine instead of eclipse-temurin? does that have maven?
-WORKDIR /build
+ # syntax=docker/dockerfile:1
+FROM eclipse-temurin:24-jdk-alpine AS base
+WORKDIR /app
 COPY --chmod=0755 mvnw mvnw
 COPY .mvn/ .mvn/
-
-FROM base as test
-WORKDIR /build
 COPY ./src src/
-RUN --mount=type=bind,source=pom.xml,target=pom.xml \
+
+FROM base AS test
+WORKDIR /app
+RUN --mount=type=secret,id=brevo-api-key,env=BREVO_API_KEY \
+    --mount=type=bind,source=pom.xml,target=pom.xml \
     --mount=type=cache,target=/root/.m2 \
     ./mvnw test
 
-FROM base as deps
-WORKDIR /build
+FROM base AS install
+WORKDIR /app
+RUN apk --no-cache add bash curl
 RUN --mount=type=bind,source=pom.xml,target=pom.xml \
     --mount=type=cache,target=/root/.m2 \
-    ./mvnw dependency:go-offline -DskipTests
+    ./mvnw clean package -DskipTests
+ENTRYPOINT ["java","-jar","/app/target/backend.jar"]
 
-FROM deps as package
-WORKDIR /build
-COPY ./src src/
-RUN --mount=type=bind,source=pom.xml,target=pom.xml \
-    --mount=type=cache,target=/root/.m2 \
-    ./mvnw package -DskipTests && \
-    mv target/$(./mvnw help:evaluate -Dexpression=project.artifactId -q -DforceStdout)-$(./mvnw help:evaluate -Dexpression=project.version -q -DforceStdout).jar target/app.jar
-
-FROM package as extract
-WORKDIR /build
-RUN java -Djarmode=layertools -jar target/app.jar extract --destination target/extracted
-
-# is this stage needed?
-FROM extract as development
-WORKDIR /build
-RUN cp -r /build/target/extracted/dependencies/. ./
-RUN cp -r /build/target/extracted/spring-boot-loader/. ./
-RUN cp -r /build/target/extracted/snapshot-dependencies/. ./
-RUN cp -r /build/target/extracted/application/. ./
-ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:8000"
-CMD [ "java", "-Dspring.profiles.active=postgres", "org.springframework.boot.loader.launch.JarLauncher" ]
-
-FROM eclipse-temurin:21-jre-jammy AS final
-ARG UID=10001
-RUN adduser \
-    --disabled-password \
-    --gecos "" \
-    --home "/nonexistent" \
-    --shell "/sbin/nologin" \
-    --no-create-home \
-    --uid "${UID}" \
-    appuser
-USER appuser
-COPY --from=extract build/target/extracted/dependencies/ ./
-COPY --from=extract build/target/extracted/spring-boot-loader/ ./
-COPY --from=extract build/target/extracted/snapshot-dependencies/ ./
-COPY --from=extract build/target/extracted/application/ ./
-EXPOSE 8080
-ENTRYPOINT [ "java", "-Dspring.profiles.active=postgres", "org.springframework.boot.loader.launch.JarLauncher" ]
+# BREVO_API_KEY=<api-key>
+# docker build --secret id=brevo-api-key,env=$BREVO_API_KEY -t dev-backend-test --progress=plain --no-cache --target=test .
