@@ -7,9 +7,10 @@ COPY ./src src/
 
 FROM base AS test
 WORKDIR /app
-RUN --mount=type=secret,id=brevo-api-key,env=BREVO_API_KEY \
+RUN --mount=type=secret,id=BREVO_API_KEY \
     --mount=type=bind,source=pom.xml,target=pom.xml \
     --mount=type=cache,target=/root/.m2 \
+    BREVO_API_KEY=$(cat /run/secrets/BREVO_API_KEY) \
     ./mvnw test
 
 FROM base AS install
@@ -20,5 +21,5 @@ RUN --mount=type=bind,source=pom.xml,target=pom.xml \
     ./mvnw clean package -DskipTests
 ENTRYPOINT ["java","-jar","/app/target/backend.jar"]
 
-# BREVO_API_KEY=<api-key>
-# docker build --secret id=brevo-api-key,env=$BREVO_API_KEY -t dev-backend-test --progress=plain --no-cache --target=test .
+# export BREVO_API_KEY=<api-key>
+# docker build --secret "id=BREVO_API_KEY" -t dev-backend-test --progress=plain --no-cache --target=test .
