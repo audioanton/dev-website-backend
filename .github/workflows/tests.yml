@@ -1,9 +1,10 @@
 name: Tests with Maven
 
-on: workflow_dispatch
-#on:
-#  push:
-#    branches-ignore: "master"
+#on: workflow_dispatch
+on:
+  push:
+    branches-ignore:
+      - master
 
 jobs:
   test:
