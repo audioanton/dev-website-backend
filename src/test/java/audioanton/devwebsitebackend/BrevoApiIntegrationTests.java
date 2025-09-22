@@ -13,8 +13,7 @@ import static org.assertj.core.api.Assertions.fail;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
-@TestPropertySource(locations = "src/test/resources/application-test.properties")
-//@ActiveProfiles("test")
+@ActiveProfiles("test")
 public class BrevoApiIntegrationTests {
     @Autowired
     private BrevoMailService mailService;
