@@ -1,6 +1,9 @@
 package audioanton.devwebsitebackend;
 
+import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.dtos.SubscriberDto;
+import audioanton.devwebsitebackend.models.Subscriber;
+import audioanton.devwebsitebackend.repositories.SubscriberRepository;
 import audioanton.devwebsitebackend.services.SubscriberService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -14,6 +17,8 @@ import java.util.List;
 public class DevWebsiteBackendApplication {
     @Autowired
     SubscriberService subscriberService;
+    @Autowired
+    SubscriberRepository subscriberRepository;
 
     public static void main(String[] args) {
 
@@ -24,22 +29,16 @@ public class DevWebsiteBackendApplication {
     @Bean
     CommandLineRunner commandLineRunner() {
         return args -> {
-            String email = "test@example.com";
-            String name = "test";
 
-            subscriberService.deleteSubscriber(152L);
-
-            if (subscriberService.getSubscriber(email, name) == null) {
+            if (subscriberRepository.findAll().isEmpty()) {
                 subscriberService.saveSubcriber(
-                        SubscriberDto.builder()
-                                .email(email)
-                                .name(name)
-                                .messages(List.of("message"))
+                        ContactForm.builder()
+                                .name("bingo")
+                                .email("bootstrap@example.com")
+                                .message("hello")
                                 .build()
                 );
             }
-            System.out.println(subscriberService.getSubscriberDto(email, name));
         };
     }
-
 }

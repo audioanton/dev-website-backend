@@ -1,5 +1,6 @@
 package audioanton.devwebsitebackend.services;
 
+import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.dtos.SubscriberDto;
 import audioanton.devwebsitebackend.models.FormMessage;
 import audioanton.devwebsitebackend.models.Subscriber;
@@ -18,27 +19,32 @@ public class SubscriberService {
     @Autowired
     FormMessageRepository formMessageRepository;
 
-    public Subscriber getSubscriber(String email, String name) {
-        return subscriberRepository.getFirstByEmailAndName(email, name);
-    }
-
     public void deleteSubscriber(Long id) {
         subscriberRepository.deleteById(id);
     }
 
-    @Transactional
     public SubscriberDto getSubscriberDto(String email, String name) {
-        return toSubscriberDto(subscriberRepository.getFirstByEmailAndName(email, name));
+        return toSubscriberDto(subscriberRepository.findByEmailAndName(email, name));
     }
 
-    public void saveSubcriber(SubscriberDto subscriberDto) {
-        subscriberRepository.save(
-                Subscriber.builder()
-                        .email(subscriberDto.getEmail())
-                        .name(subscriberDto.getName())
-                        .messages(getFormMessages(subscriberDto.getMessages()))
-                        .build()
-        );
+    public void saveSubcriber(ContactForm contactForm) throws IllegalAccessException {
+        Subscriber subscriber;
+
+        if (subscriberRepository.findByEmailAndName(contactForm.getEmail(), contactForm.getName()) != null) {
+            subscriber = subscriberRepository.findByEmailAndName(contactForm.getEmail(), contactForm.getName());
+            subscriber.getMessages().add(FormMessage.builder().message(contactForm.getMessage()).build());
+        }
+        else if (subscriberRepository.findByEmail(contactForm.getEmail()) != null) {
+            throw new IllegalAccessException("Email or name incorrect");
+        }
+        else
+            subscriber = Subscriber.builder()
+                    .email(contactForm.getEmail())
+                    .name(contactForm.getName())
+                    .messages(getFormMessages(List.of(contactForm.getMessage())))
+                    .build();
+
+        subscriberRepository.save(subscriber);
     }
 
     private SubscriberDto toSubscriberDto(Subscriber subscriber) {

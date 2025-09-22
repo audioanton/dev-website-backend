@@ -4,5 +4,6 @@ import audioanton.devwebsitebackend.models.Subscriber;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SubscriberRepository extends JpaRepository<Subscriber, Long> {
-    public Subscriber getFirstByEmailAndName(String email, String name);
+    public Subscriber findByEmail(String email);
+    public Subscriber findByEmailAndName(String email, String name);
 }
