@@ -9,8 +9,6 @@ jobs:
   test:
 
     runs-on: ubuntu-latest
-    env:
-      ${{ secrets.BREVO_API_KEY }}
 
     steps:
     - uses: actions/checkout@v4
@@ -22,4 +20,6 @@ jobs:
         cache: maven
         
     - name: Test with Maven
+      env:
+        BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
       run: mvn -B test --file pom.xml
