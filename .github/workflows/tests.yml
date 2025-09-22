@@ -1,0 +1,25 @@
+name: Tests with Maven
+
+on: workflow_dispatch
+#on:
+#  push:
+#    branches-ignore: "master"
+
+jobs:
+  test:
+
+    runs-on: ubuntu-latest
+    env:
+      ${{ secrets.BREVO_API_KEY }}
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+        cache: maven
+        
+    - name: Test with Maven
+      run: mvn -B test --file pom.xml
