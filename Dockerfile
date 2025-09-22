@@ -21,8 +21,3 @@ RUN --mount=type=bind,source=pom.xml,target=pom.xml \
     ./mvnw clean package -DskipTests
 ENTRYPOINT ["java","-jar","/app/target/backend.jar"]
 
-# test and build:
-# export BREVO_API_KEY=<api-key>
-# docker build --secret "id=BREVO_API_KEY" -t audioanton/dev-website-backend .
-# optional flags:
-# --progress=plain --no-cache
