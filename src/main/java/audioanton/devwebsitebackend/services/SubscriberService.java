@@ -8,7 +8,6 @@ import audioanton.devwebsitebackend.repositories.FormMessageRepository;
 import audioanton.devwebsitebackend.repositories.SubscriberRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -19,32 +18,40 @@ public class SubscriberService {
     @Autowired
     FormMessageRepository formMessageRepository;
 
-    public void deleteSubscriber(Long id) {
-        subscriberRepository.deleteById(id);
-    }
-
     public SubscriberDto getSubscriberDto(String email, String name) {
         return toSubscriberDto(subscriberRepository.findByEmailAndName(email, name));
     }
 
-    public void saveSubcriber(ContactForm contactForm) throws IllegalAccessException {
+    public void saveSubscriber(ContactForm contactForm) throws IllegalAccessException {
         Subscriber subscriber;
 
-        if (subscriberRepository.findByEmailAndName(contactForm.getEmail(), contactForm.getName()) != null) {
-            subscriber = subscriberRepository.findByEmailAndName(contactForm.getEmail(), contactForm.getName());
-            subscriber.getMessages().add(FormMessage.builder().message(contactForm.getMessage()).build());
-        }
-        else if (subscriberRepository.findByEmail(contactForm.getEmail()) != null) {
+        if (!contactForm.isSubscribe())
+            return;
+
+        else if (subscriberRepository.existsSubscriberByEmailAndName(contactForm.getEmail(), contactForm.getName()))
+            subscriber = updateSubscriber(contactForm);
+
+        else if (subscriberRepository.existsSubscriberByEmail(contactForm.getEmail()))
             throw new IllegalAccessException("Email or name incorrect");
-        }
+
         else
-            subscriber = Subscriber.builder()
-                    .email(contactForm.getEmail())
-                    .name(contactForm.getName())
-                    .messages(getFormMessages(List.of(contactForm.getMessage())))
-                    .build();
+            subscriber = createNewSubscriber(contactForm);
 
         subscriberRepository.save(subscriber);
+    }
+
+    private Subscriber updateSubscriber(ContactForm contactForm) {
+        Subscriber subscriber = subscriberRepository.findByEmailAndName(contactForm.getEmail(), contactForm.getName());
+        subscriber.getMessages().add(formMessageRepository.save(FormMessage.builder().message(contactForm.getMessage()).build()));
+        return subscriber;
+    }
+
+    private Subscriber createNewSubscriber(ContactForm contactForm) {
+        return Subscriber.builder()
+                .email(contactForm.getEmail())
+                .name(contactForm.getName())
+                .messages(getFormMessages(List.of(contactForm.getMessage())))
+                .build();
     }
 
     private SubscriberDto toSubscriberDto(Subscriber subscriber) {
@@ -63,9 +70,9 @@ public class SubscriberService {
         );
     }
 
-    private FormMessage toFormMessage(String m) {
+    private FormMessage toFormMessage(String message) {
         return FormMessage.builder()
-                .message(m)
+                .message(message)
                 .build();
     }
 

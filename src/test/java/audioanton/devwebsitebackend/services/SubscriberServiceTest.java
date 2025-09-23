@@ -5,15 +5,11 @@ import audioanton.devwebsitebackend.dtos.SubscriberDto;
 import audioanton.devwebsitebackend.models.FormMessage;
 import audioanton.devwebsitebackend.models.Subscriber;
 import audioanton.devwebsitebackend.repositories.SubscriberRepository;
-import jakarta.validation.ValidationException;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
-
-import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -29,7 +25,7 @@ class SubscriberServiceTest {
         this.name = "test";
         this.email = "test@example.com";
         this.message = "message";
-        this.validForm = ContactForm.builder().email(this.email).message(this.message).name(this.name).build();
+        this.validForm = ContactForm.builder().email(this.email).message(this.message).name(this.name).subscribe(true).build();
         subscriberRepository.deleteAll();
     }
 
@@ -44,7 +40,7 @@ class SubscriberServiceTest {
         assertNull(subscriberRepository.findByEmail(email));
 
         try {
-            subscriberService.saveSubcriber(validForm);
+            subscriberService.saveSubscriber(validForm);
 
             Subscriber subscriber = subscriberRepository.findByEmail(email);
 
@@ -61,12 +57,12 @@ class SubscriberServiceTest {
     @Test
     void shouldAddMessageToValidExistingEmailAndName() {
         try {
-            subscriberService.saveSubcriber(validForm);
+            subscriberService.saveSubscriber(validForm);
             Subscriber subscriber = subscriberRepository.findByEmail(email);
             assertEquals(message, subscriber.getMessages().stream().map(FormMessage::getMessage).toList().get(0));
 
-            ContactForm newMessageForm = ContactForm.builder().name(name).email(email).message("new message").build();
-            subscriberService.saveSubcriber(newMessageForm);
+            ContactForm newMessageForm = ContactForm.builder().name(name).email(email).message("new message").subscribe(true).build();
+            subscriberService.saveSubscriber(newMessageForm);
             SubscriberDto updated = subscriberService.getSubscriberDto(email, name);
             assertTrue(updated.getMessages().contains(message));
             assertTrue(updated.getMessages().contains("new message"));
@@ -81,26 +77,38 @@ class SubscriberServiceTest {
         assertNull(subscriberRepository.findByEmail(email));
 
         assertThrows(Exception.class, () -> {
-            subscriberService.saveSubcriber(
+            subscriberService.saveSubscriber(
                     ContactForm.builder()
+                            .subscribe(true)
                             .build()
             );
         });
 
         assertThrows(IllegalAccessException.class, () -> {
-            subscriberService.saveSubcriber(validForm);
+            subscriberService.saveSubscriber(validForm);
 
-            subscriberService.saveSubcriber(
+            subscriberService.saveSubscriber(
                     ContactForm.builder()
                             .email(email)
                             .name("name")
                             .message("test")
+                            .subscribe(true)
                             .build());
         });
     }
 
     @Test
     void shouldNotSaveWhenOptedOut() {
+        assertFalse(subscriberRepository.existsSubscriberByEmailAndName(email, name));
+
+        validForm.setSubscribe(false);
+        try {
+            subscriberService.saveSubscriber(validForm);
+            assertFalse(subscriberRepository.existsSubscriberByEmailAndName(email, name));
+
+        } catch (Exception e) {
+            fail("Unexpected exception: ", e);
+        }
 
     }
 

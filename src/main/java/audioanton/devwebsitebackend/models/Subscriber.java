@@ -32,7 +32,6 @@ public class Subscriber {
     private LocalDate createdAt;
 
     @OneToMany(fetch = FetchType.EAGER)
-    @Cascade(CascadeType.ALL)
     private List<FormMessage> messages;
 
     @Length(min = 1, max = 40)
