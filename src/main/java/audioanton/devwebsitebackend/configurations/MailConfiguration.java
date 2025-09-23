@@ -23,7 +23,7 @@ public class MailConfiguration {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/mail").allowedOrigins(frontendOriginUrl);
+                registry.addMapping("/contact-form").allowedOrigins(frontendOriginUrl);
             }
         };
     }

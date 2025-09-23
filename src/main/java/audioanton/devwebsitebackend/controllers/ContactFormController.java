@@ -3,6 +3,7 @@ package audioanton.devwebsitebackend.controllers;
 import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.exceptions.InvalidAddressException;
 import audioanton.devwebsitebackend.services.BrevoMailService;
+import audioanton.devwebsitebackend.services.SubscriberService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
@@ -14,15 +15,21 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-public class MailController {
+public class ContactFormController {
 
     @Autowired
     private BrevoMailService mailService;
 
-    @PostMapping("/mail")
-    public String postEmail(@RequestBody @Valid ContactForm contactForm) throws InvalidAddressException {
+    @Autowired
+    private SubscriberService subscriberService;
+
+    public final static String SUCCESS_MESSAGE = "Successfully handled form";
+
+    @PostMapping("/contact-form")
+    public String handleForm(@RequestBody @Valid ContactForm contactForm) throws InvalidAddressException, IllegalAccessException {
         mailService.processAndSend(contactForm);
-        return "Success";
+        subscriberService.saveIfSubscribed(contactForm);
+        return SUCCESS_MESSAGE;
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)

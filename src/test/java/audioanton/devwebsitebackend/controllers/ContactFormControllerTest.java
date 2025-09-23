@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @SpringBootTest
 @ActiveProfiles("test")
-class MailControllerTest {
+class ContactFormControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -27,7 +27,7 @@ class MailControllerTest {
     void badEmailShouldReturnProperErrorMessages() {
         try {
             var json = getContactFormAsJsonString("");
-            this.mockMvc.perform(post("/mail")
+            this.mockMvc.perform(post("/contact-form")
                     .content(json)
                     .contentType(MediaType.APPLICATION_JSON))
                     .andExpect(status().is4xxClientError())
@@ -44,13 +44,27 @@ class MailControllerTest {
         try {
             var json = getContactFormAsJsonString("test@email.com");
 
-            this.mockMvc.perform(post("/mail")
+            this.mockMvc.perform(post("/contact-form")
                             .content(json)
                             .contentType(MediaType.APPLICATION_JSON)
                             .header("Origin", "https://example.com")
                             .characterEncoding("utf-8"))
                     .andExpect(status().isForbidden())
                     .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+        } catch (Exception e) {
+            fail("unexpected exception", e);
+        }
+    }
+
+    @Test
+    void validRequestShouldReturnSuccessMessage() {
+        try {
+            var json = getContactFormAsJsonString("test@example.com");
+            this.mockMvc.perform(post("/contact-form")
+                            .content(json)
+                            .contentType(MediaType.APPLICATION_JSON))
+                    .andExpect(status().is2xxSuccessful())
+                    .andExpect(content().string(containsString(ContactFormController.SUCCESS_MESSAGE)));
         } catch (Exception e) {
             fail("unexpected exception", e);
         }
@@ -67,5 +81,7 @@ class MailControllerTest {
                         .build()
         );
     }
+
+
 
 }
