@@ -1,8 +1,8 @@
 package audioanton.devwebsitebackend;
 
 import audioanton.devwebsitebackend.dtos.ContactForm;
-import audioanton.devwebsitebackend.repositories.SubscriberRepository;
-import audioanton.devwebsitebackend.services.SubscriberService;
+import audioanton.devwebsitebackend.repositories.ContactFormSubmissionRepository;
+import audioanton.devwebsitebackend.services.ContactFormSubmissionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -12,9 +12,9 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class DevWebsiteBackendApplication {
     @Autowired
-    SubscriberService subscriberService;
+    ContactFormSubmissionService contactFormSubmissionService;
     @Autowired
-    SubscriberRepository subscriberRepository;
+    ContactFormSubmissionRepository contactFormSubmissionRepository;
 
     public static void main(String[] args) {
 
@@ -26,8 +26,8 @@ public class DevWebsiteBackendApplication {
     CommandLineRunner commandLineRunner() {
         return args -> {
 
-            if (subscriberRepository.findAll().isEmpty()) {
-                subscriberService.saveIfSubscribed(
+            if (contactFormSubmissionRepository.findAll().isEmpty()) {
+                contactFormSubmissionService.saveToDatabase(
                         ContactForm.builder()
                                 .name("bingo")
                                 .email("bootstrap@example.com")

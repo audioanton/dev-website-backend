@@ -3,6 +3,7 @@ package audioanton.devwebsitebackend.controllers;
 import audioanton.devwebsitebackend.dtos.ContactForm;
 import audioanton.devwebsitebackend.exceptions.InvalidAddressException;
 import audioanton.devwebsitebackend.services.BrevoMailService;
+import audioanton.devwebsitebackend.services.ContactFormSubmissionService;
 import audioanton.devwebsitebackend.services.SubscriberService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,6 +22,9 @@ public class ContactFormController {
     private BrevoMailService mailService;
 
     @Autowired
+    private ContactFormSubmissionService contactFormSubmissionService;
+
+    @Autowired
     private SubscriberService subscriberService;
 
     public final static String SUCCESS_MESSAGE = "Successfully handled form";
@@ -28,6 +32,7 @@ public class ContactFormController {
     @PostMapping("/contact-form")
     public String handleForm(@RequestBody @Valid ContactForm contactForm) throws InvalidAddressException, IllegalAccessException {
         mailService.processAndSend(contactForm);
+        contactFormSubmissionService.saveToDatabase(contactForm);
         subscriberService.saveIfSubscribed(contactForm);
         return SUCCESS_MESSAGE;
     }
