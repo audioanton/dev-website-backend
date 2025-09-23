@@ -1,5 +1,5 @@
 # run postgres locally (without docker compose):
-docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=test -e POSTGRES_PASSWORD=secret_password -e POSTGRES_DB=dev-website-db postgres:alpine
+docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=test -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=dev-website-db postgres:alpine
 
 # test and build backend locally:
 export BREVO_API_KEY=<api-key>

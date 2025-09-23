@@ -27,5 +27,5 @@ public class ContactForm {
     private String message;
 
     private boolean sandboxed;
-    private boolean subscribe;
+    private boolean subscribed;
 }

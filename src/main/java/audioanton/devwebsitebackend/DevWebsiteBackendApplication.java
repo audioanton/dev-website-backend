@@ -21,17 +21,18 @@ public class DevWebsiteBackendApplication {
         SpringApplication.run(DevWebsiteBackendApplication.class, args);
     }
 
-    //    Boostrap database with users
+    //    Boostrap database with subscriber
     @Bean
     CommandLineRunner commandLineRunner() {
         return args -> {
 
             if (subscriberRepository.findAll().isEmpty()) {
-                subscriberService.saveSubscriber(
+                subscriberService.saveIfSubscribed(
                         ContactForm.builder()
                                 .name("bingo")
                                 .email("bootstrap@example.com")
                                 .message("hello")
+                                .subscribed(true)
                                 .build()
                 );
             }

@@ -25,7 +25,7 @@ class SubscriberServiceTest {
         this.name = "test";
         this.email = "test@example.com";
         this.message = "message";
-        this.validForm = ContactForm.builder().email(this.email).message(this.message).name(this.name).subscribe(true).build();
+        this.validForm = ContactForm.builder().email(this.email).message(this.message).name(this.name).subscribed(true).build();
         subscriberRepository.deleteAll();
     }
 
@@ -40,7 +40,7 @@ class SubscriberServiceTest {
         assertNull(subscriberRepository.findByEmail(email));
 
         try {
-            subscriberService.saveSubscriber(validForm);
+            subscriberService.saveIfSubscribed(validForm);
 
             Subscriber subscriber = subscriberRepository.findByEmail(email);
 
@@ -57,12 +57,12 @@ class SubscriberServiceTest {
     @Test
     void shouldAddMessageToValidExistingEmailAndName() {
         try {
-            subscriberService.saveSubscriber(validForm);
+            subscriberService.saveIfSubscribed(validForm);
             Subscriber subscriber = subscriberRepository.findByEmail(email);
             assertEquals(message, subscriber.getMessages().stream().map(FormMessage::getMessage).toList().get(0));
 
-            ContactForm newMessageForm = ContactForm.builder().name(name).email(email).message("new message").subscribe(true).build();
-            subscriberService.saveSubscriber(newMessageForm);
+            ContactForm newMessageForm = ContactForm.builder().name(name).email(email).message("new message").subscribed(true).build();
+            subscriberService.saveIfSubscribed(newMessageForm);
             SubscriberDto updated = subscriberService.getSubscriberDto(email, name);
             assertTrue(updated.getMessages().contains(message));
             assertTrue(updated.getMessages().contains("new message"));
@@ -77,22 +77,22 @@ class SubscriberServiceTest {
         assertNull(subscriberRepository.findByEmail(email));
 
         assertThrows(Exception.class, () -> {
-            subscriberService.saveSubscriber(
+            subscriberService.saveIfSubscribed(
                     ContactForm.builder()
-                            .subscribe(true)
+                            .subscribed(true)
                             .build()
             );
         });
 
         assertThrows(IllegalAccessException.class, () -> {
-            subscriberService.saveSubscriber(validForm);
+            subscriberService.saveIfSubscribed(validForm);
 
-            subscriberService.saveSubscriber(
+            subscriberService.saveIfSubscribed(
                     ContactForm.builder()
                             .email(email)
                             .name("name")
                             .message("test")
-                            .subscribe(true)
+                            .subscribed(true)
                             .build());
         });
     }
@@ -101,9 +101,9 @@ class SubscriberServiceTest {
     void shouldNotSaveWhenOptedOut() {
         assertFalse(subscriberRepository.existsSubscriberByEmailAndName(email, name));
 
-        validForm.setSubscribe(false);
+        validForm.setSubscribed(false);
         try {
-            subscriberService.saveSubscriber(validForm);
+            subscriberService.saveIfSubscribed(validForm);
             assertFalse(subscriberRepository.existsSubscriberByEmailAndName(email, name));
 
         } catch (Exception e) {

@@ -22,10 +22,10 @@ public class SubscriberService {
         return toSubscriberDto(subscriberRepository.findByEmailAndName(email, name));
     }
 
-    public void saveSubscriber(ContactForm contactForm) throws IllegalAccessException {
+    public void saveIfSubscribed(ContactForm contactForm) throws IllegalAccessException {
         Subscriber subscriber;
 
-        if (!contactForm.isSubscribe())
+        if (!contactForm.isSubscribed())
             return;
 
         else if (subscriberRepository.existsSubscriberByEmailAndName(contactForm.getEmail(), contactForm.getName()))
