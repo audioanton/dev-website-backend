@@ -9,7 +9,7 @@ docker build --secret "id=BREVO_API_KEY" -t <docker-user>/<dockerhub-repo> .
 --progress=plain --no-cache
 
 # run postgres in running container:
-docker exec -it <container-name> <db-name> -U <username>
+docker exec -it <container-name-or-id> <db-name> -U <username>
 docker exec -it postgres-db psql dev-website-db -U test
 
 # show all tables in psql:
