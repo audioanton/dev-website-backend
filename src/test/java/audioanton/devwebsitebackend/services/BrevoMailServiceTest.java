@@ -30,6 +30,7 @@ class BrevoMailServiceTest {
             assertTrue(requestBody.getHtmlContent().contains("name"));
             assertTrue(requestBody.getHtmlContent().contains("address@example.com"));
             assertTrue(requestBody.getHtmlContent().contains("message"));
+            assertEquals(validForm.getEmail(), requestBody.getReplyTo().get("email"));
         } catch (InvalidAddressException e) {
             fail("unexpected exception");
         }

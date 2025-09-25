@@ -13,12 +13,15 @@ public class SubscriberService {
     SubscriberRepository subscriberRepository;
 
     public void saveIfSubscribed(ContactForm contactForm) {
-        if (contactForm.isSubscribed())
+        if (isSubscribedAndNotInDatabase(contactForm))
             subscriberRepository.save(
                     Subscriber.builder()
                             .email(contactForm.getEmail())
                             .build()
             );
+    }
 
+    private boolean isSubscribedAndNotInDatabase(ContactForm contactForm) {
+        return contactForm.isSubscribed() && subscriberRepository.findByEmailIgnoreCase(contactForm.getEmail()) == null;
     }
 }
