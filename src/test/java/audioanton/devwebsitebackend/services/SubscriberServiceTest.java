@@ -33,11 +33,11 @@ public class SubscriberServiceTest {
 
     @Test
     void shouldNotSaveToDatabaseWhenOptedOut() {
-        assertNull(subscriberRepository.findByEmail(email));
+        assertNull(subscriberRepository.findByEmailIgnoreCase(email));
 
         try {
             subscriberService.saveIfSubscribed(unsubscribedForm);
-            assertNull(subscriberRepository.findByEmail(email));
+            assertNull(subscriberRepository.findByEmailIgnoreCase(email));
 
         } catch (Exception e) {
             fail("Unexpected exception: ", e);
@@ -46,15 +46,35 @@ public class SubscriberServiceTest {
 
     @Test
     void shouldSaveToDatabase() {
-        assertNull(subscriberRepository.findByEmail(email));
+        assertNull(subscriberRepository.findByEmailIgnoreCase(email));
 
         try {
             unsubscribedForm.setSubscribed(true);
             subscriberService.saveIfSubscribed(unsubscribedForm);
-            assertNotNull(subscriberRepository.findByEmail(email));
+            assertNotNull(subscriberRepository.findByEmailIgnoreCase(email));
 
         } catch (Exception e) {
             fail("Unexpected exception: ", e);
         }
+    }
+
+    @Test
+    void shouldDoNothingWhenSavingExistingEmail() {
+        assertNull(subscriberRepository.findByEmailIgnoreCase(email));
+
+        try {
+            unsubscribedForm.setSubscribed(true);
+            subscriberService.saveIfSubscribed(unsubscribedForm);
+            assertNotNull(subscriberRepository.findByEmailIgnoreCase(email));
+            assertDoesNotThrow(() -> {
+                subscriberService.saveIfSubscribed(unsubscribedForm);
+            });
+            assertNotNull(subscriberRepository.findByEmailIgnoreCase(email));
+
+        } catch (Exception e) {
+            fail("Unexpected exception: ", e);
+        }
+
+
     }
 }

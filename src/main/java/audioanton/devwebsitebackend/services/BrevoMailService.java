@@ -36,6 +36,7 @@ public class BrevoMailService {
             requestBody.setSandboxed();
 
         requestBody.setHtmlContent(getHtmlContent(contactForm));
+        requestBody.setReplyTo(Map.of("email", contactForm.getEmail()));
         return requestBody;
     }
 
@@ -51,11 +52,15 @@ public class BrevoMailService {
     private String getHtmlContent(ContactForm contactForm) {
         return String.format("""
                 <html>
+                    <h3>Contact Form Submission</h3>
                     <ul>
                         <li>Sender: %s</li>
                         <li>Email: %s</li>
-                        <li>Message: %s</li>
                     </ul>
+                    <h4>Message:</h4>
+                    <p>
+                        %s
+                    </p>
                 </html>
                 """, contactForm.getName(), contactForm.getEmail(), contactForm.getMessage());
     }

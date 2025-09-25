@@ -4,5 +4,5 @@ import audioanton.devwebsitebackend.models.Subscriber;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface SubscriberRepository extends JpaRepository<Subscriber, Long> {
-    Object findByEmail(String email);
+    Subscriber findByEmailIgnoreCase(String email);
 }
