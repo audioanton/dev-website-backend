@@ -1,5 +1,5 @@
 # Contact Form Backend Api
-A simple backend to handle a contact form submission from a web page. The frontend takes a request, sends an email containing the form data to the website owner and persists the form data to a database. If the user has opted to subscribe, their email will be saved to a separate table.
+A simple backend to handle a contact form submission from a web page. The frontend takes a request, sends an email containing the form data to a configured email and persists the form data to a database. If the user opted to subscribe, their email will be saved to a separate subscriber table.
 
 ## Step by step local setup:
 requires [docker desktop](https://docs.docker.com/get-started/introduction/get-docker-desktop/) installed and running.
@@ -16,10 +16,11 @@ POSTGRES_PASSWORD=<database-password>
 FRONTEND_URL=<url-to-your-frontend> # defaults to localhost:3000
 ```
 - run postgres container and backend java containers with `docker compose up -d`
-- test your backend is running with curl:
+- test your backend is running with [curl](https://everything.curl.dev/install/index.html):
 ```
-curl --json localhost:8080/mail \
-''
+curl --json \
+'{ "name":"test", "email":"test@example.com", "message":"test message", "subscribed":true, "sandboxed":true }' \
+localhost:8080/mail
 ```
 - setup a frontend, or clone my [basic next.js-frontend](https://github.com/audioanton/dev-website-frontend)
 
@@ -31,8 +32,8 @@ curl --json localhost:8080/mail \
 - Postgressql database
 
 ## Deployment suggestions
-My app is deployed to [render.com](https://render.com) using my docker hub repository image and a webhook.
-Just make sure to enter in the required environment variables when deploying.
+My app is deployed at [render.com](https://render.com) using my docker hub repository image and a webhook.
+But you can deploy to basically any cloud service, just make sure to enter in the required environment variables when deploying.
 
 ## Notes on workflows
 There are two github actions in .github/workflows folder, one to run tests and one to publish an image to docker hub. To run these 'as is' on your github account you need to add three repository secrets:
