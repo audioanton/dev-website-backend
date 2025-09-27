@@ -13,14 +13,14 @@ POSTGRES_URL=<> # this one is optional for local testing but required for deploy
 POSTGRES_DB=<your-database-name>
 POSTGRES_USER=<username>
 POSTGRES_PASSWORD=<database-password>
-FRONTEND_URL=<url-to-your-frontend> # defaults to localhost:3000
+FRONTEND_ORIGIN_URL=<url-to-your-frontend> # defaults to localhost:3000 in the backend
 ```
 - run postgres container and backend java containers with `docker compose up -d`
 - test your backend is running with [curl](https://everything.curl.dev/install/index.html):
 ```
 curl --json \
 '{ "name":"test", "email":"test@example.com", "message":"test message", "subscribed":true, "sandboxed":true }' \
-localhost:8080/mail
+localhost:8080/contact-form
 ```
 - setup a frontend, or clone my [basic next.js-frontend](https://github.com/audioanton/dev-website-frontend)
 
