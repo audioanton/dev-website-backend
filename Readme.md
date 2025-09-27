@@ -1,16 +1,67 @@
-# run postgres locally (without docker compose):
-docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=test -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=dev-website-db postgres:alpine
+# Contact Form Backend Api
+A simple backend to handle a contact form submission from a web page. The frontend takes a request, sends an email containing the form data to the website owner and persists the form data to a database. If the user has opted to subscribe, their email will be saved to a separate table.
 
-# test and build backend locally:
-export BREVO_API_KEY=<api-key>
-docker build --secret "id=BREVO_API_KEY" -t audioanton/dev-website-backend .
-docker build --secret "id=BREVO_API_KEY" -t <docker-user>/<dockerhub-repo> .
-# optional flags:
---progress=plain --no-cache
+## Step by step local setup:
+requires [docker desktop](https://docs.docker.com/get-started/introduction/get-docker-desktop/) installed and running.
+- setup a free account at brevo.com and [generate an api key](https://help.brevo.com/hc/en-us/articles/209467485-Create-and-manage-your-API-keys)
+- clone this project
+- in project root folder, create a .env file with the following variables:
+```
+BREVO_API_KEY=<your-brevo-api-key>
+EMAIL_SENDER=<your-email> # make sure this matches your brevo account email
+POSTGRES_URL=<> # this one is optional for local testing but required for deployment, defaults to: jdbc:postgresql://db:5432/  
+POSTGRES_DB=<your-database-name>
+POSTGRES_USER=<username>
+POSTGRES_PASSWORD=<database-password>
+FRONTEND_URL=<url-to-your-frontend> # defaults to localhost:3000
+```
+- run postgres container and backend java containers with `docker compose up -d`
+- test your backend is running with curl:
+```
+curl --json localhost:8080/mail \
+''
+```
+- setup a frontend, or clone my [basic next.js-frontend](https://github.com/audioanton/dev-website-frontend)
 
-# run postgres in running container:
-docker exec -it <container-name-or-id> <db-name> -U <username>
-docker exec -it postgres-db psql dev-website-db -U test
 
-# show all tables in psql:
-\dt;
+## Languages and frameworks used:
+- Java
+- Spring boot framework
+- Docker
+- Postgressql database
+
+## Deployment suggestions
+My app is deployed to [render.com](https://render.com) using my docker hub repository image and a webhook.
+Just make sure to enter in the required environment variables when deploying.
+
+## Notes on workflows
+There are two github actions in .github/workflows folder, one to run tests and one to publish an image to docker hub. To run these 'as is' on your github account you need to add three repository secrets:
+```
+BREVO_API_KEY
+DOCKER_PASSWORD # actually a docker token
+DOCKER_USERNAME
+```
+along with the repository variable IMAGE_NAME which decides the name of your docker image to be published.
+
+
+
+## Some helpful bash commands for building and running this api:
+
+### test and build locally:
+```
+export BREVO_API_KEY=<your-api-key>
+docker build --secret "id=BREVO_API_KEY" .
+```
+
+### run postgres alpine container locally:
+```
+docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=<user-name> -e POSTGRES_PASSWORD=<your-password> -e POSTGRES_DB=<your-database-name> postgres:alpine
+```
+
+### run postgres in running container:
+```
+docker exec -it <container-name-or-id> <database-name> -U <username>
+```
+
+### show all tables in psql:
+`\dt;`
