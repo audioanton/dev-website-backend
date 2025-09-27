@@ -1,19 +1,19 @@
 # Contact Form Backend Api
 A simple backend to handle a contact form submission from a web page. The frontend takes a request, sends an email containing the form data to a configured email and persists the form data to a database. If the user opted to subscribe, their email will be saved to a separate subscriber table.
 
-## Step by step local setup:
+## Step-by-step local setup:
 requires [docker desktop](https://docs.docker.com/get-started/introduction/get-docker-desktop/) installed and running.
-- setup a free account at brevo.com and [generate an api key](https://help.brevo.com/hc/en-us/articles/209467485-Create-and-manage-your-API-keys)
+- set up a free account at brevo.com and [generate an api key](https://help.brevo.com/hc/en-us/articles/209467485-Create-and-manage-your-API-keys)
 - clone this project
 - in project root folder, create a .env file with the following variables:
 ```
 BREVO_API_KEY=<your-brevo-api-key>
 EMAIL_SENDER=<your-email> # make sure this matches your brevo account email
-POSTGRES_URL=<> # this one is optional for local testing but required for deployment, defaults to: jdbc:postgresql://db:5432/  
+POSTGRES_URL=<your-database-url:database-port> # not required for local testing/developing but required in live deploy
 POSTGRES_DB=<your-database-name>
-POSTGRES_USER=<username>
+POSTGRES_USER=<database-username>
 POSTGRES_PASSWORD=<database-password>
-FRONTEND_ORIGIN_URL=<url-to-your-frontend> # defaults to localhost:3000 in the backend
+FRONTEND_ORIGIN_URL=<url-to-your-frontend> # for example "http://localhost:3000"
 ```
 - run postgres container and backend java containers with `docker compose up -d`
 - test your backend is running with [curl](https://everything.curl.dev/install/index.html):
@@ -22,7 +22,7 @@ curl --json \
 '{ "name":"test", "email":"test@example.com", "message":"test message", "subscribed":true, "sandboxed":true }' \
 localhost:8080/contact-form
 ```
-- setup a frontend, or clone my [basic next.js-frontend](https://github.com/audioanton/dev-website-frontend)
+- set up a frontend, or clone my [basic next.js-frontend](https://github.com/audioanton/dev-website-frontend)
 
 
 ## Languages and frameworks used:
@@ -33,7 +33,7 @@ localhost:8080/contact-form
 
 ## Deployment suggestions
 My app is deployed at [render.com](https://render.com) using my docker hub repository image and a webhook.
-But you can deploy to basically any cloud service, just make sure to enter in the required environment variables when deploying.
+But you can deploy to basically any cloud service, just make sure to enter the required environment variables when deploying.
 
 ## Notes on workflows
 There are two github actions in .github/workflows folder, one to run tests and one to publish an image to docker hub. To run these 'as is' on your github account you need to add three repository secrets:

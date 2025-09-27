@@ -23,7 +23,7 @@ public class BrevoMailService {
     @Value("${brevo.api-key}")
     String brevoApiKey;
 
-    @Value(("${mail.sender.address}"))
+    @Value(("${email.sender.address}"))
     String senderEmail;
 
     @Autowired
