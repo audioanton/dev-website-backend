@@ -23,6 +23,9 @@ public class BrevoMailService {
     @Value("${brevo.api-key}")
     String brevoApiKey;
 
+    @Value(("${email.sender.address}"))
+    String senderEmail;
+
     @Autowired
     private RestTemplate restTemplate;
 
@@ -78,7 +81,7 @@ public class BrevoMailService {
     }
 
     private BrevoRequestData getDefaultRequestData() {
-        return new BrevoRequestData("website-form", "antonlarsson.musik@gmail.com", "New Contact For Submission");
+        return new BrevoRequestData("website-form", senderEmail, "New Contact For Submission");
     }
 
     private BrevoRequestBody getPopulatedRequestBody(BrevoRequestData requestData) {
