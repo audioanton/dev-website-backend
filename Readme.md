@@ -48,15 +48,9 @@ along with the repository variable IMAGE_NAME which decides the name of your doc
 
 ## Some helpful bash commands for building and running this api:
 
-### test and build locally:
+### use docker compose to run both backend and db locally:
 ```
-export BREVO_API_KEY=<your-api-key>
-docker build --secret "id=BREVO_API_KEY" .
-```
-
-### run postgres alpine container locally:
-```
-docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=<user-name> -e POSTGRES_PASSWORD=<your-password> -e POSTGRES_DB=<your-database-name> postgres:alpine
+docker compose up -d
 ```
 
 ### run postgres in running container:
@@ -66,3 +60,15 @@ docker exec -it <container-name-or-id> <database-name> -U <username>
 
 ### show all tables in psql:
 `\dt;`
+
+### test and build backend image locally:
+```
+export BREVO_API_KEY=<your-api-key>
+export EMAIL_SENDER=<your-sender-email>
+docker build --secret "id=BREVO_API_KEY" .
+```
+
+### run postgres only alpine container locally:
+```
+docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=<user-name> -e POSTGRES_PASSWORD=<your-password> -e POSTGRES_DB=<your-database-name> postgres:alpine
+```

@@ -1,6 +1,5 @@
 name: Tests with Maven
 
-#on: workflow_dispatch
 on:
   push:
     branches-ignore:
@@ -23,4 +22,5 @@ jobs:
     - name: Test with Maven
       env:
         BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
       run: mvn -B test --file pom.xml

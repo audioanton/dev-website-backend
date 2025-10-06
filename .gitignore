@@ -6,6 +6,7 @@ target/
 
 *.env
 brevo-request.txt
+.secrets
 
 ### STS ###
 .apt_generated

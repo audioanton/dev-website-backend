@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface ContactFormSubmissionRepository extends JpaRepository<ContactFormSubmission, Long> {
-    public List<ContactFormSubmission> findAllByEmail(String email);
-    public ContactFormSubmission findFirstByEmail(String email);
+    List<ContactFormSubmission> findAllByEmail(String email);
+    ContactFormSubmission findFirstByEmail(String email);
 }
