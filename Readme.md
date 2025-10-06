@@ -51,6 +51,7 @@ along with the repository variable IMAGE_NAME which decides the name of your doc
 ### test and build locally:
 ```
 export BREVO_API_KEY=<your-api-key>
+export EMAIL_SENDER=<your-sender-email>
 docker build --secret "id=BREVO_API_KEY" .
 ```
 
