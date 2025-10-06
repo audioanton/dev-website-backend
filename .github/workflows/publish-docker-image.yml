@@ -7,7 +7,7 @@ on:
 
 jobs:
   docker:
-    name: Build and publish image to docker hun
+    name: Build with tests and publish image to docker hub
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the repo

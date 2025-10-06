@@ -1,6 +1,5 @@
 name: Tests with Maven
 
-#on: workflow_dispatch
 on:
   push:
     branches-ignore:
