@@ -20,8 +20,8 @@ import java.util.List;
 @AllArgsConstructor
 public class ContactFormSubmission {
     @Id
-    @GeneratedValue
-    private Long id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)
