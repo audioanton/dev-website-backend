@@ -3,6 +3,6 @@ package audioanton.devwebsitebackend.repositories;
 import audioanton.devwebsitebackend.models.Subscriber;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface SubscriberRepository extends JpaRepository<Subscriber, Integer> {
+public interface SubscriberRepository extends JpaRepository<Subscriber, Long> {
     Subscriber findByEmailIgnoreCase(String email);
 }
