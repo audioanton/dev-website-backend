@@ -8,9 +8,11 @@ FROM base AS test
 WORKDIR /app
 COPY ./src src/
 RUN --mount=type=secret,id=BREVO_API_KEY \
+    --mount=type=secret,id=EMAIL_SENDER \
     --mount=type=bind,source=pom.xml,target=pom.xml \
     --mount=type=cache,target=/root/.m2 \
     BREVO_API_KEY=$(cat /run/secrets/BREVO_API_KEY) \
+    EMAIL_SENDER=$(cat /run/secrets/EMAIL_SENDER) \
     ./mvnw test
 
 FROM test AS package

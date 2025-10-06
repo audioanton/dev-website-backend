@@ -32,3 +32,4 @@ jobs:
           tags: ${{ vars.IMAGE_NAME }}
           secrets: |
             "BREVO_API_KEY=${{ secrets.BREVO_API_KEY }}"
+            "EMAIL_SENDER=${{ secrets.EMAIL_SENDER }}"
