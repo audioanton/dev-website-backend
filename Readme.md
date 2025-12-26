@@ -15,6 +15,14 @@ POSTGRES_USER=<database-username>
 POSTGRES_PASSWORD=<database-password>
 FRONTEND_ORIGIN_URL=<url-to-your-frontend> # for example "http://localhost:3000"
 ```
+- in root folder:
+```
+mkdir .secrets
+touch .secrets/BREVO_API_KEY.secret
+touch .secrets/EMAIL_SENDER.secret
+```
+- add <your-brevo-api-key> to .secrets/BREVO_API_KEY.secret
+- add <your-email>to .secrets/EMAIL_SENDER.secret
 - run postgres container and backend java containers with `docker compose up -d`
 - test your backend is running with [curl](https://everything.curl.dev/install/index.html):
 ```
