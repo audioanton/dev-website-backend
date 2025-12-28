@@ -1,5 +1,5 @@
 # Contact Form Backend Api
-A simple backend to handle a contact form submission from a web page. The frontend takes a request, sends an email containing the form data to a configured email and persists the form data to a database. If the user opted to subscribe, their email will be saved to a separate subscriber table.
+A simple backend to handle a contact form submission from a web page. ********The frontend takes a request, sends an email containing the form data to a configured email and persists the form data to a database. If the user opted to subscribe, their email will be saved to a separate subscriber table.
 
 ## Step-by-step local setup:
 requires [docker desktop](https://docs.docker.com/get-started/introduction/get-docker-desktop/) installed and running.
@@ -23,7 +23,7 @@ touch .secrets/EMAIL_SENDER.secret
 ```
 - add <your-brevo-api-key> to .secrets/BREVO_API_KEY.secret
 - add <your-email>to .secrets/EMAIL_SENDER.secret
-- run postgres container and backend java containers with `docker compose up -d`
+- run postgres container and backend java containers with `docker compose up -d` or `docker compose up --watch` if you want the app to be rebuilt on changes.
 - test your backend is running with [curl](https://everything.curl.dev/install/index.html):
 ```
 curl --json \

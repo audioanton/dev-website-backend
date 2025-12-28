@@ -1,6 +1,7 @@
 services:
   backend:
     build:
+      target: build
       secrets:
         - BREVO_API_KEY
         - EMAIL_SENDER
@@ -23,6 +24,12 @@ services:
       - -jar
       - -Dspring.profiles.active=dev
       - /app/target/backend.jar
+    develop:
+      watch:
+        - action: rebuild
+          path: ./src
+          target: /src
+          initial_sync: true
 
   db:
     image: postgres:alpine
@@ -34,7 +41,7 @@ services:
     ports:
       - "8001:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 20
