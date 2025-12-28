@@ -29,6 +29,9 @@ public class BrevoMailService {
     @Autowired
     private RestTemplate restTemplate;
 
+    @Value("${BREVO_DISABLED:false}")
+    private boolean isDisabled;
+
     public BrevoRequestBody getBrevoRequestBody(ContactForm contactForm) throws InvalidAddressException {
         if (!isValidAddress(contactForm.getEmail()))
             throw new InvalidAddressException("Invalid Email address");
@@ -93,6 +96,10 @@ public class BrevoMailService {
     }
 
     public void processAndSend(@Valid ContactForm contactForm) throws InvalidAddressException {
+        if (this.isDisabled) {
+            return;
+        }
+
         sendBrevoRequest(getBrevoRequestBody(contactForm));
     }
 }

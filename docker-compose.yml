@@ -19,6 +19,7 @@ services:
       FRONTEND_ORIGIN_URL: ${FRONTEND_ORIGIN_URL}
       EMAIL_SENDER: ${EMAIL_SENDER}
       BREVO_API_KEY: ${BREVO_API_KEY}
+      BREVO_DISABLED: ${BREVO_DISABLED}
     entrypoint:
       - java
       - -jar
