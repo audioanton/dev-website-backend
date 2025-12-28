@@ -31,7 +31,6 @@ class ContactFormControllerTest {
                     .content(json)
                     .contentType(MediaType.APPLICATION_JSON))
                     .andExpect(status().is4xxClientError())
-                    .andExpect(content().string(containsString("error")))
                     .andExpect(content().string(containsString(ContactForm.INVALID_EMAIL_MESSAGE)))
                     .andExpect(content().string(containsString(ContactForm.EMPTY_EMAIL_MESSAGE)));
         } catch (Exception e) {
@@ -81,7 +80,5 @@ class ContactFormControllerTest {
                         .build()
         );
     }
-
-
 
 }

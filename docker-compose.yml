@@ -31,6 +31,8 @@ services:
           path: ./src
           target: /src
           initial_sync: true
+          ignore:
+            - test/
 
   db:
     image: postgres:alpine

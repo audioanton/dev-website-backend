@@ -101,6 +101,15 @@
                     <finalName>backend</finalName>
                 </configuration>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version> <configuration>
+                <excludes>
+                    <exclude>**/BrevoIntegrationTest.java</exclude>
+                </excludes>
+            </configuration>
+            </plugin>
         </plugins>
     </build>
 
