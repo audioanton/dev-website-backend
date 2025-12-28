@@ -74,7 +74,7 @@ public class BrevoMailService {
     }
 
     private BrevoRequestData getDefaultRequestData() {
-        return new BrevoRequestData("website-form", senderEmail, "New Contact For Submission");
+        return new BrevoRequestData("website-form", senderEmail, "New Contact Form Submission");
     }
 
     private BrevoRequestBody getPopulatedRequestBody(BrevoRequestData requestData) {
