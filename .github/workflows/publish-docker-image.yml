@@ -7,7 +7,7 @@ on:
 
 jobs:
   docker:
-    name: Build with tests and publish image to docker hub
+    name: Build and publish image to docker hub
     runs-on: ubuntu-latest
     steps:
       - name: Checkout the repo
@@ -29,7 +29,5 @@ jobs:
         with:
           context: .
           push: true
+          target: build
           tags: ${{ vars.IMAGE_NAME }}
-          secrets: |
-            "BREVO_API_KEY=${{ secrets.BREVO_API_KEY }}"
-            "EMAIL_SENDER=${{ secrets.EMAIL_SENDER }}"

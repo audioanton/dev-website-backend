@@ -2,12 +2,9 @@ name: Tests with Maven
 
 on:
   push:
-    branches-ignore:
-      - master
 
 jobs:
   test:
-
     runs-on: ubuntu-latest
 
     steps:
