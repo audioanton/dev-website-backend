@@ -20,6 +20,4 @@ jobs:
         cache: maven
         
     - name: Test with Maven
-      env:
-        BREVO_DISABLED: true
       run: mvn -B test --file pom.xml

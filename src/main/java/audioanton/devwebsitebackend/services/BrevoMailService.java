@@ -26,7 +26,7 @@ public class BrevoMailService {
     @Autowired
     private RestTemplate restTemplate;
 
-    @Value("${BREVO_DISABLED:false}")
+    @Value("${brevo.disabled:false}")
     private boolean isDisabled;
 
     public BrevoRequestBody getBrevoRequestBody(@Valid ContactForm contactForm) {
