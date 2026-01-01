@@ -30,7 +30,6 @@ services:
         - action: rebuild
           path: ./src
           target: /src
-          initial_sync: true
           ignore:
             - test/
 
