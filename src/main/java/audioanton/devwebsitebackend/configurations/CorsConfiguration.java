@@ -10,8 +10,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class CorsConfiguration {
-    @Value("${frontend.origin.url}")
-    String frontendOriginUrl;
+    @Value("${frontend.origins}")
+    String frontendOrigins;
 
     @Bean
     public RestTemplate restTemplate(RestTemplateBuilder builder) {
@@ -20,10 +20,12 @@ public class CorsConfiguration {
 
     @Bean
     public WebMvcConfigurer corsConfigurer() {
+        var frontends = frontendOrigins.split(",");
+
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/contact-form").allowedOrigins(frontendOriginUrl);
+                registry.addMapping("/contact-form").allowedOrigins(frontends);
             }
         };
     }

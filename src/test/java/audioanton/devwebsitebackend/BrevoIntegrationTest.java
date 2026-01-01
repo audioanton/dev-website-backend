@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest
 @ActiveProfiles("test")
-public class BrevoApiIntegrationTests {
+public class BrevoIntegrationTest {
     @Autowired
     private BrevoMailService mailService;
 

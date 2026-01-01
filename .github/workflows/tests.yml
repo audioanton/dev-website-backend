@@ -2,12 +2,9 @@ name: Tests with Maven
 
 on:
   push:
-    branches-ignore:
-      - master
 
 jobs:
   test:
-
     runs-on: ubuntu-latest
 
     steps:
@@ -20,7 +17,4 @@ jobs:
         cache: maven
         
     - name: Test with Maven
-      env:
-        BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
-        EMAIL_SENDER: ${{ secrets.EMAIL_SENDER }}
       run: mvn -B test --file pom.xml

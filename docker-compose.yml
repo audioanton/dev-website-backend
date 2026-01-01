@@ -1,6 +1,7 @@
 services:
   backend:
     build:
+      target: build
       secrets:
         - BREVO_API_KEY
         - EMAIL_SENDER
@@ -9,20 +10,28 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "8881:8080"
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_URL: jdbc:postgresql://db:5432/
       POSTGRES_DB: ${POSTGRES_DB}
-      FRONTEND_ORIGIN_URL: ${FRONTEND_ORIGIN_URL}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS}
       EMAIL_SENDER: ${EMAIL_SENDER}
       BREVO_API_KEY: ${BREVO_API_KEY}
+      BREVO_DISABLED: ${BREVO_DISABLED}
     entrypoint:
       - java
       - -jar
       - -Dspring.profiles.active=dev
       - /app/target/backend.jar
+    develop:
+      watch:
+        - action: rebuild
+          path: ./src
+          target: /src
+          ignore:
+            - test/
 
   db:
     image: postgres:alpine
@@ -34,7 +43,7 @@ services:
     ports:
       - "8001:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -49,5 +58,3 @@ secrets:
     file: .secrets/BREVO_API_KEY.secret
   EMAIL_SENDER:
     file: .secrets/EMAIL_SENDER.secret
-
-# docker compose up -d

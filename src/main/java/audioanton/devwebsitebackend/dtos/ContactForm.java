@@ -26,6 +26,9 @@ public class ContactForm {
     @NotEmpty(message = ContactForm.EMPTY_MESSAGE_MESSAGE) @Length(max = 200, message = ContactForm.INVALID_MESSAGE_LENGTH_MESSAGE)
     private String message;
 
-    private boolean sandboxed;
-    private boolean subscribed;
+    @Builder.Default
+    private boolean sandboxed = false;
+
+    @Builder.Default
+    private boolean subscribed = false;
 }
