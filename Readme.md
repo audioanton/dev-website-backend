@@ -80,3 +80,14 @@ docker build --secret "id=BREVO_API_KEY" .
 ```
 docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=<user-name> -e POSTGRES_PASSWORD=<your-password> -e POSTGRES_DB=<your-database-name> postgres:alpine
 ```
+
+
+### libsql
+```
+docker run -d \
+-p 8878:8080 \
+-v $(pwd)/libsql_data:/data \
+--name libsql-server \
+ghcr.io/tursodatabase/libsql-server:latest \
+--db-path /data/
+```
