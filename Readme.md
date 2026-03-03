@@ -86,7 +86,7 @@ docker run -d --name postgres-db -p "5433:5432" -e POSTGRES_USER=<user-name> -e 
 ```
 docker run -d \
 -p 8878:8080 \
--v $(pwd)/libsql_data:/data \
+-v libsql_data:/data \
 --name libsql-server \
 ghcr.io/tursodatabase/libsql-server:latest \
 --db-path /data/

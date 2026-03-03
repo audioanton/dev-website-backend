@@ -1,0 +1,50 @@
+services:
+  backend:
+    build:
+      target: build
+      secrets:
+        - BREVO_API_KEY
+        - EMAIL_SENDER
+      context: .
+    ports:
+      - "8881:8080"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_URL: jdbc:dbeaver:libsql:http://db:8080
+      POSTGRES_DB: ${POSTGRES_DB}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS}
+      EMAIL_SENDER: ${EMAIL_SENDER}
+      BREVO_API_KEY: ${BREVO_API_KEY}
+      BREVO_DISABLED: ${BREVO_DISABLED}
+    entrypoint:
+      - java
+      - -Dspring.profiles.active=dev
+      - -jar
+      - /app/target/backend.jar
+    develop:
+      watch:
+        - action: rebuild
+          path: ./src
+          target: /src
+          ignore:
+            - test/
+
+  db:
+    image: ghcr.io/tursodatabase/libsql-server:latest
+    environment:
+      SQLD_DB_PATH: /data/
+    ports:
+      - "8878:8080"
+    volumes:
+      - libsql_data:/data
+
+
+volumes:
+  libsql_data:
+
+secrets:
+  BREVO_API_KEY:
+    file: .secrets/BREVO_API_KEY.secret
+  EMAIL_SENDER:
+    file: .secrets/EMAIL_SENDER.secret
